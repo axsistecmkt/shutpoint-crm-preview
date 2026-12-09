@@ -11,7 +11,8 @@ El formulario de `webinar.html` envía cada registro (POST JSON) a un **Web App 
    - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier persona**
 4. Autoriza los permisos y copia la **URL del Web App** (termina en `/exec`).
-5. Pégala en `webinar.js`, constante `SHEETS_ENDPOINT`.
+5. Abre la URL en el navegador: debe decir "Webinar Shutpoint: endpoint activo".
+6. Pégala en `webinar.js`, constante `SHEETS_ENDPOINT`.
 
 > Cada vez que cambies el script debes crear una **nueva versión** de la implementación (o la URL seguirá ejecutando el código anterior).
 
@@ -22,6 +23,11 @@ const SHEET_ID = 'PEGA_AQUI_EL_ID_DE_TU_HOJA';
 const SHEET_NAME = 'Registros';
 const HEADERS = ['fecha_registro', 'nombre', 'email', 'empresa', 'telefono',
                  'webinar', 'utm_source', 'utm_medium', 'utm_campaign', 'pagina'];
+
+// Sirve para comprobar en el navegador que la URL /exec está activa
+function doGet() {
+  return ContentService.createTextOutput('Webinar Shutpoint: endpoint activo');
+}
 
 function doPost(e) {
   const lock = LockService.getScriptLock();

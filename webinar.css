@@ -1,5 +1,6 @@
 /* ===================== WEBINAR · SHUTPOINT ===================== */
 :root{
+  color-scheme:light;
   --navy:#1b2b52;
   --navy-deep:#121e3d;
   --blue:#2585c6;
@@ -206,10 +207,15 @@ h1 em{font-style:normal;color:var(--blue)}
 .footer a{color:#fff;text-decoration:underline}
 
 /* ---------- Modal ---------- */
-.modal{border:0;border-radius:28px;padding:0;width:min(480px,calc(100vw - 32px));margin:auto;box-shadow:0 30px 80px -20px rgba(18,30,61,.6)}
+.modal{background:#fff;color:var(--ink);border:0;border-radius:28px;padding:0;width:min(480px,calc(100vw - 32px));margin:auto;box-shadow:0 30px 80px -20px rgba(18,30,61,.6)}
 .modal::backdrop{background:rgba(18,30,61,.6);backdrop-filter:blur(4px)}
 .modal-body{padding:36px 36px 32px}
-.modal-body>img{height:24px;width:auto;margin-bottom:18px}
+.modal-logo{display:inline-block;margin-bottom:18px}
+.modal-logo img{height:24px;width:auto}
+.what-logo{display:block}
+.powered-link{display:inline-block}
+.topbar-logo,.what-text>a,.powered-link,.modal-logo{transition:opacity .2s}
+.topbar-logo:hover,.what-text>a:hover,.powered-link:hover,.modal-logo:hover{opacity:.75}
 .modal h2{font-size:26px;line-height:1.2}
 .modal-sub{color:var(--muted);font-size:14.5px;margin:6px 0 20px}
 .modal-close{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:#f1f4f9;color:var(--navy);display:grid;place-items:center;cursor:pointer}
@@ -217,7 +223,9 @@ h1 em{font-style:normal;color:var(--blue)}
 .modal form{display:flex;flex-direction:column;gap:14px}
 .modal label{display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:600}
 .modal label em{font-weight:400;color:var(--muted);font-style:normal}
-.modal input{font:inherit;font-weight:400;font-size:15px;padding:12px 14px;border:1.5px solid #d5dbe7;border-radius:12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.modal input{width:100%;min-width:0;background:#fff;font:inherit;font-weight:400;font-size:15px;padding:12px 14px;border:1.5px solid #d5dbe7;border-radius:12px;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.modal input::placeholder{color:#9aa4b8}
+.row label{min-width:0}
 .modal input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(37,133,198,.15)}
 .modal input:user-invalid{border-color:#e5484d}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
