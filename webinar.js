@@ -20,15 +20,29 @@
   if (cd) {
     const target = new Date(cd.dataset.target).getTime();
     const els = Object.fromEntries([...cd.querySelectorAll('[data-unit]')].map(el => [el.dataset.unit, el]));
+    const label = cd.querySelector('.cd-text');
     const pad = n => String(n).padStart(2, '0');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const set = (el, val) => {
+      if (el.textContent === val) return;
+      el.textContent = val;
+      if (reduce) return;
+      el.classList.remove('flip');
+      void el.offsetWidth; // reinicia la animación
+      el.classList.add('flip');
+    };
     const tick = () => {
       const diff = Math.max(0, target - Date.now());
       const s = Math.floor(diff / 1000);
-      els.d.textContent = pad(Math.floor(s / 86400));
-      els.h.textContent = pad(Math.floor(s % 86400 / 3600));
-      els.m.textContent = pad(Math.floor(s % 3600 / 60));
-      els.s.textContent = pad(s % 60);
-      if (!diff) clearInterval(timer);
+      set(els.d, pad(Math.floor(s / 86400)));
+      set(els.h, pad(Math.floor(s % 86400 / 3600)));
+      set(els.m, pad(Math.floor(s % 3600 / 60)));
+      set(els.s, pad(s % 60));
+      if (!diff) {
+        clearInterval(timer);
+        cd.classList.add('done');
+        label.textContent = 'El webinar ya comenzó';
+      }
     };
     const timer = setInterval(tick, 1000);
     tick();

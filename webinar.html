@@ -78,11 +78,17 @@
         </li>
       </ul>
 
-      <div class="countdown" id="countdown" aria-live="off" data-target="2027-01-14T11:00:00-06:00">
-        <div><b data-unit="d">00</b><small>días</small></div>
-        <div><b data-unit="h">00</b><small>horas</small></div>
-        <div><b data-unit="m">00</b><small>min</small></div>
-        <div><b data-unit="s">00</b><small>seg</small></div>
+      <div class="countdown" id="countdown" role="timer" aria-label="Tiempo restante para el webinar" data-target="2027-01-14T11:00:00-06:00">
+        <p class="cd-label"><span class="dot"></span><span class="cd-text">El webinar empieza en</span></p>
+        <div class="cd-grid">
+          <div class="cd-unit"><b data-unit="d">00</b><small>días</small></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b data-unit="h">00</b><small>horas</small></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b data-unit="m">00</b><small>min</small></div>
+          <span class="cd-sep" aria-hidden="true">:</span>
+          <div class="cd-unit"><b data-unit="s">00</b><small>seg</small></div>
+        </div>
       </div>
 
       <button type="button" class="cta" data-open-register>
@@ -92,23 +98,21 @@
       <p class="cta-note"><svg class="ico"><use href="#i-check"/></svg> Cupo limitado. Si no puedes asistir en vivo, te enviamos la grabación.</p>
     </div>
 
-    <div class="hero-right">
-      <img src="assets/webinar/hero-oficina-playa.webp" alt="Persona trabajando en su laptop, con la oficina de un lado y una playa del otro" width="1611" height="2000" fetchpriority="high" />
-      <div class="hero-strip">
-        <span><b>Gratis</b> para todos los asistentes</span>
-        <span class="sep"></span>
-        <span><b>En vivo</b> con sesión de preguntas</span>
+    <aside class="hero-speaker" aria-label="Ponente del webinar">
+      <img class="sp-bg" src="assets/webinar/hero-oficina-playa.webp" alt="" width="1611" height="2000" fetchpriority="high" />
+      <div class="sp-top">
+        <span class="kicker kicker-light">Tu ponente</span>
+        <span class="live"><i class="dot"></i>En vivo</span>
       </div>
-      <ul class="hero-orbs" aria-hidden="true">
-        <li><svg class="ico"><use href="#i-kanban"/></svg></li>
-        <li><svg class="ico"><use href="#i-bell"/></svg></li>
-        <li><svg class="ico"><use href="#i-chart"/></svg></li>
-      </ul>
-      <div class="hero-badge">
-        <img src="assets/webinar/wendy.webp" alt="" width="44" height="44" />
-        <p><small>Imparte</small><b>Wendy</b> · Shutpoint CRM</p>
+      <figure class="sp-photo">
+        <img src="assets/webinar/wendy.webp" alt="Wendy, especialista de Shutpoint CRM" width="2000" height="1125" />
+      </figure>
+      <div class="sp-info">
+        <p class="sp-name">Wendy</p>
+        <p class="role">Especialista en Shutpoint CRM · Axsis Tecnología</p>
+        <blockquote>“En 60 minutos vas a pasar de perseguir leads a que las oportunidades lleguen a ti.”</blockquote>
       </div>
-    </div>
+    </aside>
   </section>
 
   <!-- ===================== BLOQUE 2 · TEMAS Y LO QUE SE VERÁ ===================== -->
@@ -120,47 +124,44 @@
   <div class="bento">
     <!-- Agenda -->
     <section class="card dark agenda" aria-labelledby="agenda-title">
-      <h3 id="agenda-title">Agenda de la sesión</h3>
-      <p class="sub">Todo en vivo, con demo real de la plataforma.</p>
-      <ol>
-        <li><time>11:00</time><div><b>Bienvenida y el problema real</b><span>Por qué se enfrían los leads y cuánto cuesta no darles seguimiento.</span></div></li>
-        <li><time>11:05</time><div><b>Tu embudo en un solo tablero</b><span>Pipeline Kanban: de prospecto a cliente, sin hojas de cálculo.</span></div></li>
-        <li><time>11:20</time><div><b>Alertas y seguimientos desde tu celular</b><span>Nuevo lead, seguimiento pendiente y oportunidad actualizada, al instante.</span></div></li>
-        <li><time>11:32</time><div><b>Cotizaciones, contratos y firma digital</b><span>Cierra sin salir del CRM y sin perseguir documentos.</span></div></li>
-        <li><time>11:42</time><div><b>Dashboard de desempeño</b><span>Los indicadores que sí mueven las ventas de tu equipo.</span></div></li>
-        <li><time>11:52</time><div><b>Preguntas y respuestas</b><span>Resuelve tus dudas directamente con la especialista.</span></div></li>
+      <div class="agenda-side">
+        <span class="kicker kicker-light">Paso a paso</span>
+        <h3 id="agenda-title">Agenda de la sesión</h3>
+        <p class="sub">Todo en vivo, con demo real de la plataforma.</p>
+        <ul class="ag-stats">
+          <li><b>60</b><span>minutos</span></li>
+          <li><b>6</b><span>bloques</span></li>
+          <li><b>100%</b><span>en vivo</span></li>
+        </ul>
+        <p class="ag-tz"><svg class="ico"><use href="#i-clock"/></svg>Horarios en hora CDMX</p>
+      </div>
+      <ol class="timeline">
+        <li><time>11:00</time><span class="node"><svg class="ico"><use href="#i-users"/></svg></span><div class="tl-body"><b>Bienvenida y el problema real</b><span>Por qué se enfrían los leads y cuánto cuesta no darles seguimiento.</span></div><em class="dur">5 min</em></li>
+        <li><time>11:05</time><span class="node"><svg class="ico"><use href="#i-kanban"/></svg></span><div class="tl-body"><b>Tu embudo en un solo tablero</b><span>Pipeline Kanban: de prospecto a cliente, sin hojas de cálculo.</span></div><em class="dur">15 min</em></li>
+        <li><time>11:20</time><span class="node"><svg class="ico"><use href="#i-bell"/></svg></span><div class="tl-body"><b>Alertas y seguimientos desde tu celular</b><span>Nuevo lead, seguimiento pendiente y oportunidad actualizada, al instante.</span></div><em class="dur">12 min</em></li>
+        <li><time>11:32</time><span class="node"><svg class="ico"><use href="#i-file"/></svg></span><div class="tl-body"><b>Cotizaciones, contratos y firma digital</b><span>Cierra sin salir del CRM y sin perseguir documentos.</span></div><em class="dur">10 min</em></li>
+        <li><time>11:42</time><span class="node"><svg class="ico"><use href="#i-chart"/></svg></span><div class="tl-body"><b>Dashboard de desempeño</b><span>Los indicadores que sí mueven las ventas de tu equipo.</span></div><em class="dur">10 min</em></li>
+        <li class="qa"><time>11:52</time><span class="node"><svg class="ico"><use href="#i-chat"/></svg></span><div class="tl-body"><b>Preguntas y respuestas</b><span>Resuelve tus dudas directamente con la especialista.</span></div><em class="dur">8 min</em></li>
       </ol>
     </section>
 
-    <!-- Foto celular -->
-    <figure class="card photo phone">
-      <img src="assets/webinar/phone-alertas.webp" alt="Celular con notificaciones de Shutpoint CRM sobre una mesa frente al mar" width="1086" height="1448" loading="lazy" />
-      <figcaption>
-        <svg class="ico"><use href="#i-phone"/></svg>
-        <p><b>Tu CRM te avisa, tú sigues con tu vida.</b> Recibe cada lead y cada seguimiento donde estés.</p>
-      </figcaption>
-    </figure>
-
     <!-- Lo que te llevas -->
     <section class="card light takeaways" aria-labelledby="take-title">
-      <h3 id="take-title">Lo que te llevas</h3>
-      <div class="take-grid">
-        <article><span class="chip"><svg class="ico"><use href="#i-video"/></svg></span><h4>Demo guiada en vivo</h4><p>Recorrido por Shutpoint con casos reales de venta.</p></article>
-        <article><span class="chip"><svg class="ico"><use href="#i-kanban"/></svg></span><h4>Plantilla de embudo</h4><p>Etapas listas para adaptar a tu proceso comercial.</p></article>
-        <article><span class="chip"><svg class="ico"><use href="#i-gift"/></svg></span><h4>Acceso al plan Freemium</h4><p>Empieza a probar Shutpoint el mismo día.</p></article>
-        <article><span class="chip"><svg class="ico"><use href="#i-play"/></svg></span><h4>Grabación incluida</h4><p>Revísala cuando quieras, aunque no puedas conectarte.</p></article>
+      <div class="take-main">
+        <span class="kicker">Lo que te llevas</span>
+        <h3 id="take-title">Sales con un plan, no solo con ideas</h3>
+        <p class="take-lead">Cada asistente recibe recursos concretos para aplicar desde el mismo día.</p>
+        <div class="take-grid">
+          <article><span class="chip"><svg class="ico"><use href="#i-video"/></svg></span><h4>Demo guiada en vivo</h4><p>Recorrido por Shutpoint con casos reales de venta.</p></article>
+          <article><span class="chip"><svg class="ico"><use href="#i-kanban"/></svg></span><h4>Plantilla de embudo</h4><p>Etapas listas para adaptar a tu proceso comercial.</p></article>
+          <article><span class="chip"><svg class="ico"><use href="#i-gift"/></svg></span><h4>Acceso al plan Freemium</h4><p>Empieza a probar Shutpoint el mismo día.</p></article>
+          <article><span class="chip"><svg class="ico"><use href="#i-play"/></svg></span><h4>Grabación incluida</h4><p>Revísala cuando quieras, aunque no puedas conectarte.</p></article>
+        </div>
       </div>
-    </section>
-
-    <!-- Ponente -->
-    <section class="card speaker" aria-labelledby="speaker-title">
-      <img src="assets/webinar/wendy.webp" alt="Wendy, especialista de Shutpoint CRM" width="2000" height="1125" loading="lazy" />
-      <div class="speaker-body">
-        <span class="kicker">Tu ponente</span>
-        <h3 id="speaker-title">Wendy</h3>
-        <p class="role">Especialista en Shutpoint CRM · Axsis Tecnología</p>
-        <blockquote>“En 60 minutos vas a pasar de perseguir leads a que las oportunidades lleguen a ti.”</blockquote>
-      </div>
+      <figure class="take-photo">
+        <img src="assets/webinar/phone-alertas.webp" alt="Celular con notificaciones de Shutpoint CRM sobre una mesa frente al mar" width="1086" height="1448" loading="lazy" />
+        <figcaption><svg class="ico"><use href="#i-phone"/></svg><p><b>Tu CRM te avisa, tú sigues con tu vida.</b></p></figcaption>
+      </figure>
     </section>
 
     <!-- CTA intermedio -->
@@ -204,14 +205,6 @@
         <img src="assets/webinar/crm-laptop-claro.webp" alt="Panel de desempeño de Shutpoint con gráficas, tablero Kanban y tabla de datos" width="1493" height="2000" loading="lazy" />
       </div>
     </section>
-
-    <figure class="card photo dashboard">
-      <img src="assets/webinar/crm-laptop-oscuro.webp" alt="Dashboard de desempeño de Shutpoint en una laptop" width="1493" height="2000" loading="lazy" />
-      <figcaption>
-        <svg class="ico"><use href="#i-chart"/></svg>
-        <p><b>Visibilidad total.</b> Cumplimiento de compromisos, efectividad de cotizaciones y prospectos generados en un vistazo.</p>
-      </figcaption>
-    </figure>
 
     <section class="card light powered" aria-labelledby="powered-title">
       <img class="powered-logo" src="assets/webinar/powered-by-axsis.svg" alt="Powered by Axsis" width="300" height="45" />
