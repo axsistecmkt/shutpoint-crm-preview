@@ -14,6 +14,10 @@ Réplica fiel del diseño `shutpoint.com demo design.pdf`, construido como sitio
 - **Testimonios** — carrusel con autoplay.
 - **Contacto** — formulario funcional con validación.
 
+## Landing del webinar
+
+`webinar.html` (+ `webinar.css`, `webinar.js`, `assets/webinar/`) es la landing de registro del webinar. Los registros se envían a Google Sheets mediante Apps Script: ver [`docs/webinar-google-sheets.md`](docs/webinar-google-sheets.md).
+
 ## Estructura
 
 ```
