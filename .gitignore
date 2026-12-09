@@ -2,3 +2,6 @@
 Thumbs.db
 .DS_Store
 *.log
+
+# Build de la landing del webinar
+dist-webinar/

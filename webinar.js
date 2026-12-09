@@ -48,6 +48,19 @@
     tick();
   }
 
+  /* ---------- Hora local del visitante ---------- */
+  const localEl = document.getElementById('localTime');
+  if (localEl) {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const d = new Date(WEBINAR.start);
+      const mx = new Intl.DateTimeFormat('es', { timeZone: 'America/Mexico_City', hour: 'numeric', minute: '2-digit' }).format(d);
+      const loc = new Intl.DateTimeFormat('es', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(d);
+      const locHour = new Intl.DateTimeFormat('es', { hour: 'numeric', minute: '2-digit' }).format(d);
+      if (tz && locHour !== mx) { localEl.textContent = 'Tu hora local: ' + loc; localEl.hidden = false; }
+    } catch (e) { /* sin Intl: se omite */ }
+  }
+
   /* ---------- Modal de registro ---------- */
   const modal = document.getElementById('registerModal');
   const form = document.getElementById('registerForm');
@@ -112,6 +125,22 @@
       btn.disabled = false;
     }
   });
+
+  /* ---------- Barra CTA móvil: aparece al pasar el CTA del hero ---------- */
+  const sticky = document.getElementById('stickyCta');
+  const heroCta = document.querySelector('.hero-left .cta');
+  if (sticky && heroCta && 'IntersectionObserver' in window) {
+    const state = { hero: true, band: false };
+    const update = () => {
+      const show = !state.hero && !state.band;
+      sticky.classList.toggle('show', show);
+      sticky.setAttribute('aria-hidden', String(!show));
+      sticky.querySelector('button').tabIndex = show ? 0 : -1;
+    };
+    new IntersectionObserver(([e]) => { state.hero = e.isIntersecting; update(); }).observe(heroCta);
+    const io2 = new IntersectionObserver(es => { state.band = es.some(e => e.isIntersecting); update(); });
+    document.querySelectorAll('.cta-band, .final').forEach(el => io2.observe(el));
+  }
 
   /* ---------- Agregar al calendario (.ics) ---------- */
   const calBtn = document.getElementById('addToCalendar');

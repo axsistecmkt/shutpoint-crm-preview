@@ -2,13 +2,15 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Webinar gratuito: Cierra más ventas con Shutpoint CRM</title>
   <meta name="description" content="Webinar gratuito en vivo con Shutpoint CRM: aprende a organizar tu embudo, dar seguimiento a cada lead y cerrar más ventas desde cualquier lugar. Jueves 14 de enero de 2027, 11:00 a.m. (CDMX)." />
   <meta property="og:title" content="Webinar gratuito: Cierra más ventas con Shutpoint CRM" />
   <meta property="og:description" content="En vivo · 60 minutos · Con grabación. Reserva tu lugar." />
-  <meta property="og:image" content="assets/webinar/hero-oficina-playa.webp" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://axsistecmkt.github.io/shutpoint-crm-preview/assets/webinar/crm-laptop-oscuro.webp" />
   <meta name="theme-color" content="#1b2b52" />
+  <link rel="preload" as="image" href="assets/webinar/wendy.webp" type="image/webp" />
   <link rel="icon" type="image/png" href="assets/brand/shutpoint-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,6 +79,7 @@
           <span>Online · Q&amp;A</span>
         </li>
       </ul>
+      <p class="local-time" id="localTime" hidden></p>
 
       <div class="countdown" id="countdown" role="timer" aria-label="Tiempo restante para el webinar" data-target="2027-01-14T11:00:00-06:00">
         <p class="cd-label"><span class="dot"></span><span class="cd-text">El webinar empieza en</span></p>
@@ -103,8 +106,16 @@
         <span class="kicker kicker-light">Tu ponente</span>
         <span class="live"><i class="dot"></i>En vivo</span>
       </div>
+      <div class="sp-topics">
+        <p class="sp-topics-title">Con Wendy verás</p>
+        <ul>
+          <li><svg class="ico"><use href="#i-kanban"/></svg>Tu embudo en un solo tablero</li>
+          <li><svg class="ico"><use href="#i-bell"/></svg>Alertas y seguimientos en tu celular</li>
+          <li><svg class="ico"><use href="#i-chart"/></svg>Un dashboard que guía decisiones</li>
+        </ul>
+      </div>
       <figure class="sp-photo">
-        <img src="assets/webinar/wendy.webp" alt="Wendy, especialista de Shutpoint CRM" width="905" height="1065" />
+        <img src="assets/webinar/wendy.webp" alt="Wendy, especialista de Shutpoint CRM" width="905" height="1065" fetchpriority="high" decoding="async" />
       </figure>
       <div class="sp-info">
         <p class="sp-name">Wendy</p>
@@ -157,7 +168,7 @@
         </div>
       </div>
       <figure class="take-photo">
-        <img src="assets/webinar/phone-alertas.webp" alt="Celular con notificaciones de Shutpoint CRM sobre una mesa frente al mar" width="1086" height="1448" loading="lazy" />
+        <img src="assets/webinar/phone-alertas.webp" alt="Celular con notificaciones de Shutpoint CRM sobre una mesa frente al mar" width="720" height="960" loading="lazy" decoding="async" />
         <figcaption><svg class="ico"><use href="#i-phone"/></svg><p><b>Tu CRM te avisa, tú sigues con tu vida.</b></p></figcaption>
       </figure>
     </section>
@@ -200,7 +211,7 @@
         <a class="link-more" href="https://shutpoint.com" target="_blank" rel="noopener">Conocer todas las herramientas <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="what-img">
-        <img src="assets/webinar/crm-laptop-oscuro.webp" alt="Panel de desempeño de Shutpoint en una laptop, con gráficas y métricas de ventas" width="1493" height="2000" loading="lazy" />
+        <img src="assets/webinar/crm-laptop-oscuro.webp" alt="Panel de desempeño de Shutpoint en una laptop, con gráficas y métricas de ventas" width="760" height="1018" loading="lazy" decoding="async" />
       </div>
     </section>
 
@@ -236,6 +247,14 @@
     <p>© 2026 Axsis Tecnología S.A. de C.V.</p>
   </div>
 </footer>
+
+<!-- Barra de CTA fija (solo móvil) -->
+<div class="sticky-cta" id="stickyCta" aria-hidden="true">
+  <button type="button" class="cta cta-full" data-open-register tabindex="-1">
+    <span>Reservar mi lugar gratis</span>
+    <i class="cta-arrow"><svg class="ico"><use href="#i-arrow"/></svg></i>
+  </button>
+</div>
 
 <!-- ===================== MODAL DE REGISTRO ===================== -->
 <dialog class="modal" id="registerModal" aria-labelledby="modal-title">
