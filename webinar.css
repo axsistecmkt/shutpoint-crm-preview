@@ -106,17 +106,14 @@ h1 em{font-style:normal;color:var(--blue)}
 .hero-speaker{position:relative;border-radius:26px;overflow:hidden;color:#fff;isolation:isolate;
   background:linear-gradient(165deg,var(--navy) 0%,var(--navy-deep) 100%);
   padding:22px 22px 0;display:flex;flex-direction:column;gap:8px;min-height:560px}
-.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.22;z-index:-2;filter:saturate(1.15)}
-.hero-speaker::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,30,61,.4) 0%,rgba(18,30,61,.85) 100%)}
 .sp-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
 .kicker-light{color:#7cc1f2}
 .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600}
 /* Recorte sin fondo, con resplandor azul detrás para que la silueta destaque */
 .sp-photo{position:relative;flex:1;min-height:360px;margin:0;display:flex;align-items:flex-end;justify-content:center}
 .sp-photo::before{content:"";position:absolute;left:-12%;right:-12%;top:2%;bottom:-6%;z-index:0;
-  background:radial-gradient(ellipse 52% 50% at 50% 48%,rgba(52,150,215,.85) 0%,rgba(37,133,198,.38) 45%,rgba(37,133,198,0) 75%)}
-.sp-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
-@media (min-width:1001px){.sp-photo img{transform:scale(1.2);transform-origin:50% 100%}}
+  background:radial-gradient(ellipse 50% 42% at 50% 62%,rgba(52,150,215,.85) 0%,rgba(37,133,198,.38) 45%,rgba(37,133,198,0) 75%)}
+.sp-photo img{position:relative;z-index:1;width:88%;height:auto;max-height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
 .sp-info{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;padding:14px 20px;border-radius:18px;
   background:rgba(18,30,61,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)}
 .sp-name{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
