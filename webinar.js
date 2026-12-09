@@ -6,7 +6,7 @@
   /* ---------- Configuración ---------- */
   // URL del Web App de Google Apps Script (ver docs/webinar-google-sheets.md).
   // Mientras esté vacía, el formulario funciona en modo demo (no envía nada).
-  const SHEETS_ENDPOINT = '';
+  const SHEETS_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzUB4yz6S6rDMtW_eL-gvEY-UE2oaQCt650oqcD7yy7Dfq9iRnAnG3ILE4b90xUiYzDTg/exec';
 
   const WEBINAR = {
     title: 'Webinar Shutpoint CRM: Cierra más ventas desde cualquier lugar',
