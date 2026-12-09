@@ -104,18 +104,22 @@ h1 em{font-style:normal;color:var(--blue)}
 /* Ponente (protagonista del hero) */
 .hero-speaker{position:relative;border-radius:26px;overflow:hidden;color:#fff;isolation:isolate;
   background:linear-gradient(165deg,var(--navy) 0%,var(--navy-deep) 100%);
-  padding:22px;display:flex;flex-direction:column;gap:18px;min-height:560px}
-.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.3;z-index:-1;filter:saturate(1.15)}
-.hero-speaker::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,30,61,.35) 0%,rgba(18,30,61,.82) 70%,rgba(18,30,61,.95) 100%)}
-.sp-top{display:flex;align-items:center;justify-content:space-between}
+  padding:22px 22px 0;display:flex;flex-direction:column;gap:8px;min-height:560px}
+.sp-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.22;z-index:-2;filter:saturate(1.15)}
+.hero-speaker::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,30,61,.4) 0%,rgba(18,30,61,.85) 100%)}
+.sp-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:3}
 .kicker-light{color:#7cc1f2}
 .live{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 14px;font-size:12px;font-weight:600}
-.sp-photo{flex:1;min-height:300px;margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 24px 50px -22px rgba(0,0,0,.7)}
-.sp-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 8%}
-.sp-info{padding:0 6px 4px}
-.sp-name{font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
-.hero-speaker .role{color:#bfe3fb;font-size:14px;margin:4px 0 14px}
-.hero-speaker blockquote{border-left:3px solid var(--blue);padding-left:14px;font-size:15px;color:rgba(255,255,255,.9);font-weight:400}
+/* Recorte sin fondo, con resplandor azul detrás para que la silueta destaque */
+.sp-photo{position:relative;flex:1;min-height:360px;margin:0;display:flex;align-items:flex-end;justify-content:center}
+.sp-photo::before{content:"";position:absolute;left:-12%;right:-12%;top:2%;bottom:-6%;z-index:0;
+  background:radial-gradient(ellipse 52% 50% at 50% 48%,rgba(52,150,215,.85) 0%,rgba(37,133,198,.38) 45%,rgba(37,133,198,0) 75%)}
+.sp-photo img{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35))}
+@media (min-width:1001px){.sp-photo img{transform:scale(1.2);transform-origin:50% 100%}}
+.sp-info{position:absolute;z-index:3;left:22px;right:22px;bottom:22px;padding:14px 20px;border-radius:18px;
+  background:rgba(18,30,61,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16)}
+.sp-name{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.hero-speaker .role{color:#bfe3fb;font-size:14px;margin-top:2px}
 
 /* ---------- Bloque 2 ---------- */
 .kicker-light{color:#7cc1f2}
@@ -177,7 +181,7 @@ h1 em{font-style:normal;color:var(--blue)}
 .link-more{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;font-size:15px;transition:gap .2s}
 .link-more:hover{gap:12px}
 .what-img{padding:24px 32px 24px 0}
-.what-img img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:50% 56%;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 55%,transparent 100%)}
+.what-img img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 64%;border-radius:24px;box-shadow:0 20px 40px -24px rgba(18,30,61,.6)}
 
 .powered{grid-column:span 7;padding:40px}
 .powered-logo{height:46px;width:auto;margin-bottom:22px}
@@ -240,14 +244,15 @@ h1 em{font-style:normal;color:var(--blue)}
   .topbar-tag{display:none}
   .hero{grid-template-columns:1fr}
   .hero-speaker{min-height:0}
-  .sp-photo{flex:none;min-height:0;aspect-ratio:4/3}
+  .sp-photo{flex:none;min-height:460px}
   .agenda{grid-template-columns:1fr;gap:28px;padding:36px}
   .takeaways{grid-template-columns:1fr;gap:28px;padding:36px}
   .take-photo{min-height:300px}
   .take-photo img{object-position:40% 55%}
   .what{grid-template-columns:1fr}
   .what-text{padding:32px}
-  .what-img{padding:0 32px 24px;max-width:420px}
+  .what-img{padding:0 32px 28px}
+  .what-img img{aspect-ratio:16/10}
   .powered,.final{grid-column:span 12}
 }
 @media (max-width:640px){
@@ -264,7 +269,8 @@ h1 em{font-style:normal;color:var(--blue)}
   .cd-sep{font-size:22px;padding-top:12px}
   .cta{font-size:16px;padding-left:24px}
   .hero-speaker{padding:16px}
-  .sp-photo{aspect-ratio:1/1}
+  .sp-photo{min-height:380px}
+  .sp-info{left:16px;right:16px;bottom:16px}
   .sp-name{font-size:28px}
   .section-head{margin:44px 0 18px}
   .agenda,.takeaways,.powered,.final{padding:26px 20px}
