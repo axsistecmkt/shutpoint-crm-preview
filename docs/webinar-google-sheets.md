@@ -69,3 +69,13 @@ function prueba() {
 - El navegador envía con `mode: 'no-cors'` (Apps Script no expone cabeceras CORS), por lo que la página no puede leer la respuesta: muestra éxito si la petición salió.
 - El formulario tiene un campo trampa (`website`) para filtrar bots; el script añade bloqueo de concurrencia, deduplicación por correo y neutralización de fórmulas.
 - Se guardan también `utm_source`, `utm_medium` y `utm_campaign` si la URL los trae (`webinar.html?utm_source=linkedin`).
+
+## Versión completa (correo de confirmación + diseño de hoja)
+
+El archivo [`apps-script-webinar.gs`](apps-script-webinar.gs) reemplaza al script de arriba: además de guardar el registro,
+envía un correo HTML de confirmación (con `.ics` de calendario) y da diseño a la hoja.
+
+- Edita la constante `EVENT` (fecha, hora y `streamUrl`) cuando tengas el enlace de transmisión.
+- Cambios de código → **Implementar → Administrar implementaciones → ✏️ → Nueva versión**.
+- Cuota de envío: ~100 correos/día con Gmail personal, ~1,500 con Google Workspace.
+- Columna `correo` de la hoja: `enviado` / `error` (los errores quedan en la pestaña «Errores»).
