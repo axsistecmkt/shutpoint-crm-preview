@@ -4,9 +4,8 @@ El formulario de `webinar.html` envía cada registro (POST JSON) a un **Web App 
 
 ## Configuración (una sola vez)
 
-1. Crea una hoja de Google Sheets (p. ej. "Registros Webinar Shutpoint") y copia su ID desde la URL
-   (`https://docs.google.com/spreadsheets/d/<ID>/edit`).
-2. En la hoja: **Extensiones → Apps Script**, pega el código de abajo y reemplaza `SHEET_ID`.
+1. Crea una hoja de Google Sheets (p. ej. "Registros Webinar Shutpoint").
+2. En esa misma hoja: **Extensiones → Apps Script**, pega el código de abajo (no requiere ID).
 3. **Implementar → Nueva implementación → Aplicación web**
    - Ejecutar como: **Yo**
    - Quién tiene acceso: **Cualquier persona**
@@ -19,37 +18,49 @@ El formulario de `webinar.html` envía cada registro (POST JSON) a un **Web App 
 ## Código de Apps Script
 
 ```javascript
-const SHEET_ID = 'PEGA_AQUI_EL_ID_DE_TU_HOJA';
+// Script ligado a la hoja (Extensiones → Apps Script desde la propia hoja): no necesita ID.
 const SHEET_NAME = 'Registros';
 const HEADERS = ['fecha_registro', 'nombre', 'email', 'empresa', 'telefono',
                  'webinar', 'utm_source', 'utm_medium', 'utm_campaign', 'pagina'];
 
-// Sirve para comprobar en el navegador que la URL /exec está activa
 function doGet() {
   return ContentService.createTextOutput('Webinar Shutpoint: endpoint activo');
 }
 
+function getSheet_(name) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ss.getSheetByName(name) || ss.insertSheet(name);
+}
+
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(10000); // evita filas pisadas con registros simultáneos
+  lock.waitLock(10000);
   try {
     const data = JSON.parse(e.postData.contents);
-    const ss = SpreadsheetApp.openById(SHEET_ID);
-    const sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
+    if (data.website) return ContentService.createTextOutput('ok'); // honeypot
+    const sheet = getSheet_(SHEET_NAME);
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
 
-    // Evita duplicados por correo
     const emails = sheet.getLastRow() > 1
       ? sheet.getRange(2, 3, sheet.getLastRow() - 1, 1).getValues().flat() : [];
-    if (emails.includes(data.email)) {
-      return ContentService.createTextOutput('duplicado');
-    }
+    if (emails.includes(data.email)) return ContentService.createTextOutput('duplicado');
 
-    sheet.appendRow(HEADERS.map(h => String(data[h] ?? '').replace(/^[=+\-@]/, "'$&"))); // neutraliza fórmulas
+    sheet.appendRow(HEADERS.map(h => String(data[h] ?? '').replace(/^[=+\-@]/, "'$&")));
     return ContentService.createTextOutput('ok');
+  } catch (err) {
+    const log = getSheet_('Errores');           // si algo falla, queda registrado aquí
+    log.appendRow([new Date(), String(err), e && e.postData ? e.postData.contents : '']);
+    return ContentService.createTextOutput('error');
   } finally {
     lock.releaseLock();
   }
+}
+
+// Ejecútala una vez desde el editor (▶) para autorizar permisos y probar la escritura.
+function prueba() {
+  doPost({ postData: { contents: JSON.stringify({
+    fecha_registro: new Date().toISOString(), nombre: 'Prueba', email: 'prueba@ejemplo.com',
+    empresa: 'Axsis', telefono: '', webinar: 'test', pagina: 'manual' }) } });
 }
 ```
 
