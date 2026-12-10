@@ -79,7 +79,7 @@ function enviarConfirmacion_(nombre, email) {
    <table style="width:100%;border-collapse:collapse;margin-bottom:20px">
     <tr><td style="padding:10px 0;border-bottom:1px solid #e6ecf3">📅 <b>${EVENT.dateText}</b></td></tr>
     <tr><td style="padding:10px 0;border-bottom:1px solid #e6ecf3">🕚 ${EVENT.timeText}</td></tr>
-    <tr><td style="padding:10px 0">🎤 Con Wendy · Especialista en Shutpoint CRM</td></tr>
+    <tr><td style="padding:10px 0">🎤 Con Wendy Montoya · Especialista en Shutpoint CRM</td></tr>
    </table>
    <div style="margin:22px 0">${acceso}</div>
    <p style="margin:0 0 6px"><b style="color:${BRAND.navy}">Te llevas:</b> demo guiada, plantilla de embudo, acceso al plan Freemium y la grabación.</p>
